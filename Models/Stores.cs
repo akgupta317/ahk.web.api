@@ -36,7 +36,7 @@ namespace AHKAPIs
         public Geolocation geolocation { get; set; }
         public string brandlogourl { get; set; }
         public DateTime opens { get; set; }
-        public int datetime { get; set; }
+        public DateTime closes { get; set; }
         public string createdby { get; set; }
         public DateTime lastcatalogrefreshdate { get; set; }
         public List<Offer> offers { get; set; }
