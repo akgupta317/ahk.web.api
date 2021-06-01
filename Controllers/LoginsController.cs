@@ -2,11 +2,17 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using AHKAPIs.Heler;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
+using System.IdentityModel.Tokens.Jwt;
+using System.Text;
+using Microsoft.IdentityModel.Tokens;
 
 using MongoDB.Bson;
 using Newtonsoft.Json;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Http;
 
 namespace AHKAPIs.Controllers
 {
@@ -14,6 +20,11 @@ namespace AHKAPIs.Controllers
     [Route("[controller]")]
     public class LoginsController : ControllerBase
     {
+        private readonly IHttpContextAccessor _httpContextAccessor;
+        public LoginsController(IHttpContextAccessor httpContextAccessor)
+        {
+            this._httpContextAccessor = httpContextAccessor;
+        }
         ///gets top 10 brands by default
         [HttpGet]
         [Route("GetAllLogins")]
@@ -40,6 +51,57 @@ namespace AHKAPIs.Controllers
             LoginsDB logindb = new LoginsDB();
             logindb.AddLogins(logindata);
             return true;
+        }
+
+        [HttpPost]
+        [Route("UserLogin")]
+        public Boolean AddLogin([FromBody] Users user)
+        {
+            UsersDB usersDB = new UsersDB();
+            UserLogin userLogin = usersDB.GetUsersLoginByUsername(user.username);
+            if (!object.ReferenceEquals(null, userLogin))
+            {
+                PasswordHash passwordHash = new PasswordHash();
+                if(passwordHash.Verify(user.password, userLogin.saltpassword, userLogin.hashpassword))
+                {
+                    GenrateToken(user);
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }  
+            }
+            else
+            {
+                usersDB.AddUsers(user);
+                GenrateToken(user);
+                return true;
+
+            }
+            
+        }
+
+        private void GenrateToken(Users user)
+        {
+            var claims = new[]{
+                    new Claim(JwtRegisteredClaimNames.Sub,user.username),
+                    new Claim(JwtRegisteredClaimNames.Jti,Guid.NewGuid().ToString())
+                    };
+            var singinkey = new Microsoft.IdentityModel.Tokens.SymmetricSecurityKey(Encoding.UTF8.GetBytes("this is my custom Secret key for authnetication"));
+            var token = new JwtSecurityToken(
+                issuer: "AHK.com",
+                audience: "AHK.com",
+                expires: DateTime.UtcNow.AddHours(1),
+                claims: claims,
+                signingCredentials: new Microsoft.IdentityModel.Tokens.SigningCredentials(singinkey, SecurityAlgorithms.HmacSha256)
+            );
+            CookieOptions cookieOptions = new CookieOptions()
+            {
+                HttpOnly = false,
+                Domain = "localhost"
+            };
+            _httpContextAccessor.HttpContext.Response.Cookies.Append("Token", new JwtSecurityTokenHandler().WriteToken(token), cookieOptions);
         }
     }
 }

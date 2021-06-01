@@ -1,11 +1,13 @@
 using System;
 using System.Collections.Generic;
-
 using MongoDB.Bson;
 using MongoDB.Driver;
 using AHKAPIs;
+using System.Security.Cryptography;
+using AHKAPIs.Heler;
+using System.Text;
 
-class UsersDB
+public class UsersDB
 {
     public List<Users> GetAllUsers()
     {
@@ -47,18 +49,56 @@ class UsersDB
 
     public Boolean AddUsers(Users user)
     {
-        
+
+        if (GetUsersByUsername(user.username).Count > 0)
+        {
+            return false;
+        }
+
+        user.userid = Guid.NewGuid().ToString();
+        UserLogin userLogin = new UserLogin()
+        {
+            username = user.username,
+            userid= user.userid
+           
+        };
         MongoDBActions mongoInstance=new MongoDBActions();
         MongoDatabaseBase ahkdb = mongoInstance.GetDatabase();
         if(ahkdb != null)
         {
             var usersCollection = ahkdb.GetCollection<Users>("users");
-            usersCollection.InsertOne(user);         
+            usersCollection.InsertOne(user);
+
+            var userLoginCollection = ahkdb.GetCollection<UserLogin>("user_login");
+            PasswordHash hash = new PasswordHash(user.password);
+            userLogin.hashpassword = hash.Hash;
+            userLogin.saltpassword = hash.Salt;
+            userLoginCollection.InsertOne(userLogin);
             return true;    
         }
         else
         {
             return false;
+        }
+    }
+
+    public UserLogin GetUsersLoginByUsername(string username)
+    {
+        MongoDBActions mongoInstance = new MongoDBActions();
+        MongoDatabaseBase ahkdb = mongoInstance.GetDatabase();
+        if (ahkdb != null)
+        {
+            var nameFieldDefinition = new ExpressionFieldDefinition<UserLogin, string>(x => x.username);
+
+            FilterDefinition<UserLogin> nameFilter = Builders<UserLogin>.Filter.Eq(nameFieldDefinition, username);
+
+            var UsersCollection = ahkdb.GetCollection<UserLogin>("user_login");
+            List<UserLogin> documents = UsersCollection.Find<UserLogin>(nameFilter).ToList();
+            return documents.Count>0?documents[0]:null;
+        }
+        else
+        {
+            return null;
         }
     }
 }

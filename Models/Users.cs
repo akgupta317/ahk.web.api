@@ -8,9 +8,10 @@ namespace AHKAPIs
     public class Users
     {
         public ObjectId ID { get; set; }
-        public int userid { get; set; }
+        public string userid { get; set; }
         public string username { get; set; }
         public string password { get; set; }
+
         public string useremail { get; set; }
         public string usermobile { get; set; }
         public string securityquestion { get; set; }
