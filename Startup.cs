@@ -95,6 +95,7 @@ namespace AHKAPIs
             });
 
             app.UseRouting();
+            app.UseCors();
 
             app.UseAuthentication();
 
