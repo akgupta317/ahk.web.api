@@ -5,7 +5,7 @@ using MongoDB.Bson;
 using MongoDB.Driver;
 using AHKAPIs;
 
-class StoresDB
+ public class StoresDB
 {
     public List<Stores> GetAllStores()
     {

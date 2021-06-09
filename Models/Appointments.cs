@@ -9,9 +9,9 @@ namespace AHKAPIs
     public class Appointments
     {
         public ObjectId ID { get; set; }
-        public string loginid { get; set; }
+        public string userId { get; set; }
         public string datetime { get; set; }
-        public string logintype { get; set; }
-        public string sessionid { get; set; }
+        public int storeId { get; set; }
+   
     }
 }

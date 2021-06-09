@@ -24,15 +24,15 @@ class AppointmentsDB
         }
     }
 
-    public List<Appointments> GetAppointmentsById(string loginId)
+    public List<Appointments> GetAppointmentsById(string userId)
     {
         MongoDBActions mongoInstance=new MongoDBActions();
         MongoDatabaseBase ahkdb = mongoInstance.GetDatabase();
         if(ahkdb !=null)
         {
-            var nameFieldDefinition = new ExpressionFieldDefinition<Appointments, string>(x => x.loginid);
+            var nameFieldDefinition = new ExpressionFieldDefinition<Appointments, string>(x => x.userId);
 
-            FilterDefinition<Appointments> nameFilter = Builders<Appointments>.Filter.Eq(nameFieldDefinition, loginId);
+            FilterDefinition<Appointments> nameFilter = Builders<Appointments>.Filter.Eq(nameFieldDefinition, userId);
 
             var appointmentsCollection = ahkdb.GetCollection<Appointments>("appointments") ;
             List<Appointments> documents = appointmentsCollection.Find<Appointments>(nameFilter).ToList();

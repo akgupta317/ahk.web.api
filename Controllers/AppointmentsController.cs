@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using AHKAPIs.Heler;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 
@@ -25,20 +27,26 @@ namespace AHKAPIs.Controllers
 
         [HttpGet]
         [Route("GetAppointmentsByLoginID")]
-        public Array Get(string loginid)
+        public Array Get(string userId)
         {
             AppointmentsDB appointmentsDB = new AppointmentsDB();
-            List<Appointments> documents =  appointmentsDB.GetAppointmentsById(loginid);
+            List<Appointments> documents =  appointmentsDB.GetAppointmentsById(userId);
             return documents.ToArray();
         }
 
         [HttpPost]
-        [Route("AddAppointment")]
-        public Boolean PostAddAppointment([FromBody] Appointments appointment)
-        {   
+        [Authorize]
+        [Route("PostAppointments")]
+        public Boolean PostAppointments([FromBody] Appointments appointment)
+        {
+            
+            GenrateContext genrateContext = new GenrateContext();
+            Users userContext = genrateContext.GenrateUserContext(User.Claims.FirstOrDefault().Value);
+            appointment.userId = userContext.userid;
             AppointmentsDB appointmentsDB = new AppointmentsDB();
             appointmentsDB.AddAppointments(appointment);
             return true;
+            
         }
     }
 }

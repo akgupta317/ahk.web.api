@@ -9,7 +9,10 @@ namespace AHKAPIs
     {
         public ObjectId ID { get; set; }
         public string name { get; set; }
-        public string price { get; set; }
+        public int price { get; set; }
+
+        public string imageURL { get; set; }
+
         public string description { get; set; }
         public string brand { get; set; }
         public string searchKeywords { get; set; }
@@ -19,6 +22,6 @@ namespace AHKAPIs
         public string dateCreated { get; set; }
         public string storeName { get; set; }
         public int storeid { get; set; }
-
+        public string location { get; set; }
     }
 }
