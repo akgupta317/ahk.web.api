@@ -101,4 +101,24 @@ public class UsersDB
             return null;
         }
     }
+
+    public UserContext GetUserConttextByUsername(string username)
+    {
+        MongoDBActions mongoInstance = new MongoDBActions();
+        MongoDatabaseBase ahkdb = mongoInstance.GetDatabase();
+        if (ahkdb != null)
+        {
+            var nameFieldDefinition = new ExpressionFieldDefinition<UserContext, string>(x => x.username);
+
+            FilterDefinition<UserContext> nameFilter = Builders<UserContext>.Filter.Eq(nameFieldDefinition, username);
+
+            var UsersCollection = ahkdb.GetCollection<UserContext>("users");
+            List<UserContext> documents = UsersCollection.Find<UserContext>(nameFilter).ToList();
+            return documents.Count > 0 ? documents[0] : null;
+        }
+        else
+        {
+            return null;
+        }
+    }
 }

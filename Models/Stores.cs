@@ -48,6 +48,8 @@ namespace AHKAPIs
         public string storeloginpassword { get; set; }
         public string storesecurityquestion { get; set; }
         public string storesecurityanswer { get; set; }
+
+        public bool islive { get; set; }
     
 
 

@@ -25,8 +25,8 @@ namespace AHKAPIs.Controllers
                };
                var singinkey= new Microsoft.IdentityModel.Tokens.SymmetricSecurityKey(Encoding.UTF8.GetBytes("this is my custom Secret key for authnetication"));
                var token= new JwtSecurityToken(
-                   issuer:"AHK.com",
-                   audience:"AHK.com",
+                   issuer: AppConstant.HostName,
+                   audience: AppConstant.HostName,
                    expires:DateTime.UtcNow.AddHours(1),
                    claims:claims,
                    signingCredentials:new Microsoft.IdentityModel.Tokens.SigningCredentials(singinkey,SecurityAlgorithms.HmacSha256) 

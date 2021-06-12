@@ -55,7 +55,7 @@ namespace AHKAPIs.Controllers
 
         [HttpPost]
         [Route("UserLogin")]
-        public Boolean AddLogin([FromBody] Users user)
+        public UserContext AddLogin([FromBody] Users user)
         {
             UsersDB usersDB = new UsersDB();
             UserLogin userLogin = usersDB.GetUsersLoginByUsername(user.username);
@@ -65,18 +65,18 @@ namespace AHKAPIs.Controllers
                 if(passwordHash.Verify(user.password, userLogin.saltpassword, userLogin.hashpassword))
                 {
                     GenrateToken(user);
-                    return true;
+                    return usersDB.GetUserConttextByUsername(user.username); 
                 }
                 else
                 {
-                    return false;
+                    return null;
                 }  
             }
             else
             {
                 usersDB.AddUsers(user);
                 GenrateToken(user);
-                return true;
+                return usersDB.GetUserConttextByUsername(user.username);
 
             }
             
@@ -90,8 +90,8 @@ namespace AHKAPIs.Controllers
                     };
             var singinkey = new Microsoft.IdentityModel.Tokens.SymmetricSecurityKey(Encoding.UTF8.GetBytes("this is my custom Secret key for authnetication"));
             var token = new JwtSecurityToken(
-                issuer: "AHK.com",
-                audience: "AHK.com",
+                issuer: AppConstant.HostName,
+                audience: AppConstant.HostName,
                 expires: DateTime.UtcNow.AddHours(1),
                 claims: claims,
                 signingCredentials: new Microsoft.IdentityModel.Tokens.SigningCredentials(singinkey, SecurityAlgorithms.HmacSha256)
@@ -99,7 +99,8 @@ namespace AHKAPIs.Controllers
             CookieOptions cookieOptions = new CookieOptions()
             {
                 HttpOnly = false,
-                Domain = "localhost"
+                Domain = AppConstant.HostName,
+                SameSite=0
             };
             _httpContextAccessor.HttpContext.Response.Cookies.Append("Token", new JwtSecurityTokenHandler().WriteToken(token), cookieOptions);
         }

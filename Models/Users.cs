@@ -20,5 +20,6 @@ namespace AHKAPIs
         public string userdisplaypicture { get; set; }
         public string socialidtype { get; set; }
         public string socialid { get; set; }
+        public int usertype { get; set; }
     }
 }
