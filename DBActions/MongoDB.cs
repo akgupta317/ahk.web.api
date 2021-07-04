@@ -7,7 +7,8 @@ using AHKAPIs;
 
 class MongoDBActions
 {
-    MongoUrlBuilder _connectionString = new MongoUrlBuilder("mongodb+srv://ahksandbox.e8jml.mongodb.net/myFirstDatabase");
+    //MongoUrlBuilder _connectionString = new MongoUrlBuilder("mongodb+srv://ahksandbox.e8jml.mongodb.net/myFirstDatabase");
+    MongoUrlBuilder _connectionString = new MongoUrlBuilder("mongodb+srv://cluster0.jhgi3.mongodb.net/test");
     public bool ConnectDB()
     {
         
@@ -28,8 +29,10 @@ class MongoDBActions
 
     public string GetDBNames()
     {
-        _connectionString.Username="ajay26581";
-        _connectionString.Password="Sunil@123"; 
+        //_connectionString.Username = "ajay26581";
+        //_connectionString.Password = "Sunil@123";
+        _connectionString.Username = "AHK";
+        _connectionString.Password = "Password123";
         MongoClient dbClient = new MongoClient(_connectionString.ToMongoUrl());
         var dbs = dbClient.ListDatabaseNames() ;
         return dbs.ToString();
@@ -37,8 +40,10 @@ class MongoDBActions
 
     public MongoDatabaseBase GetDatabase()
     {
-        _connectionString.Username="ajay26581";
-        _connectionString.Password="Sunil@123"; 
+        //_connectionString.Username = "ajay26581";
+        //_connectionString.Password = "Sunil@123";
+        _connectionString.Username = "AHK";
+        _connectionString.Password = "Password123";
         MongoClient dbClient = new MongoClient(_connectionString.ToMongoUrl());
         return dbClient.GetDatabase("AHK") as MongoDatabaseBase;
     }

@@ -40,5 +40,14 @@ namespace AHKAPIs.Controllers
             StoresDB.AddStores(store);
             return true;
         }
+
+        [HttpGet]
+        [Route("SearchStore")]
+        public List<Stores> SearchStore(string keyword)
+        {
+            StoresDB StoresDB = new StoresDB();
+           return StoresDB.SearchStore(keyword);
+            
+        }
     }
 }

@@ -11,6 +11,6 @@ namespace AHKAPIs
 {
     public class AppConstant
     {
-        public static readonly string HostName = "localhost:4200";
+        public static readonly string HostName = "*.availablehaikya.in";
     }
 }

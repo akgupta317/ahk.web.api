@@ -3,12 +3,20 @@
     <TargetFramework>netcoreapp3.1</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
+    <Content Remove="C:\Users\91810\.nuget\packages\blitzkriegsoftware.securerandomlibrary\1.0.3\contentFiles\any\netstandard2.0\BlitzkriegSoftware.SecureRandomLibrary.md" />
+    <Content Remove="C:\Users\91810\.nuget\packages\blitzkriegsoftware.securerandomlibrary\1.0.3\contentFiles\any\netstandard2.0\BlitzkriegSoftware.SecureRandomLibrary.xml" />
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="BlitzkriegSoftware.SecureRandomLibrary" Version="1.0.3" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="3.1.15" />
     <PackageReference Include="MongoDB.Driver" Version="2.12.3" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
     <PackageReference Include="PasswordGenerator" Version="2.0.5" />
+    <PackageReference Include="SocketIO4Net.Client" Version="0.6.26" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="5.6.3" />
     <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="6.11.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Constant\" />
   </ItemGroup>
 </Project>

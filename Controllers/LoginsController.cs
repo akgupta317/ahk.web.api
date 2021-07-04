@@ -13,6 +13,7 @@ using MongoDB.Bson;
 using Newtonsoft.Json;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Http;
+using SocketIOClient;
 
 namespace AHKAPIs.Controllers
 {
@@ -57,6 +58,8 @@ namespace AHKAPIs.Controllers
         [Route("UserLogin")]
         public UserContext AddLogin([FromBody] Users user)
         {
+            Client socket;
+            UserContext userContext = new UserContext();
             UsersDB usersDB = new UsersDB();
             UserLogin userLogin = usersDB.GetUsersLoginByUsername(user.username);
             if (!object.ReferenceEquals(null, userLogin))
@@ -65,7 +68,14 @@ namespace AHKAPIs.Controllers
                 if(passwordHash.Verify(user.password, userLogin.saltpassword, userLogin.hashpassword))
                 {
                     GenrateToken(user);
-                    return usersDB.GetUserConttextByUsername(user.username); 
+                    userContext= usersDB.GetUserConttextByUsername(user.username);
+                    //if (userContext.usertype == 1)
+                    //{
+                    //    socket = new Client("http://127.0.0.1:3000/");
+                    //    socket.Emit("Users", userContext);
+                      
+                    //}
+                   
                 }
                 else
                 {
@@ -76,10 +86,12 @@ namespace AHKAPIs.Controllers
             {
                 usersDB.AddUsers(user);
                 GenrateToken(user);
-                return usersDB.GetUserConttextByUsername(user.username);
+                userContext= usersDB.GetUserConttextByUsername(user.username);
 
             }
-            
+            return userContext;
+
+
         }
 
         private void GenrateToken(Users user)
@@ -99,8 +111,7 @@ namespace AHKAPIs.Controllers
             CookieOptions cookieOptions = new CookieOptions()
             {
                 HttpOnly = false,
-                Domain = AppConstant.HostName,
-                SameSite=0
+                Domain = AppConstant.HostName
             };
             _httpContextAccessor.HttpContext.Response.Cookies.Append("Token", new JwtSecurityTokenHandler().WriteToken(token), cookieOptions);
         }

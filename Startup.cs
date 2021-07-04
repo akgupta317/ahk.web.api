@@ -32,12 +32,6 @@ namespace AHKAPIs
         {
             var singinkey = new Microsoft.IdentityModel.Tokens.SymmetricSecurityKey(Encoding.UTF8.GetBytes("this is my custom Secret key for authnetication"));
 
-            services.AddCors(options => options.AddDefaultPolicy(
-               builder =>
-               {
-                   builder.WithOrigins("http://localhost:4200");
-               })
-           );
             services.AddControllers();
             services.AddSwaggerGen();
             services.TryAddSingleton<IHttpContextAccessor, HttpContextAccessor>();
@@ -51,8 +45,8 @@ namespace AHKAPIs
                         ValidateAudience = true,
                         ValidateIssuerSigningKey = true,
                         //setup validate data
-                        ValidIssuer = "AHK.com",
-                        ValidAudience = "AHK.com",
+                        ValidIssuer = "*.availablehaikya.in",
+                        ValidAudience = "*.availablehaikya.in",
                         IssuerSigningKey = singinkey
                     };
                 });
@@ -70,9 +64,12 @@ namespace AHKAPIs
             {
                 app.UseDeveloperExceptionPage();
             }
-            app.UseCors(builder => {
+
+            //will not set cookie for domain level but resolve CORS issue
+            app.UseCors(builder =>
+            {
                 builder.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader();
-                });
+            });
             app.Use(async (context, next) =>
             {
                 var JWToken = context.Request.Cookies["Token"];
