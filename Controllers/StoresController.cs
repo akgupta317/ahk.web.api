@@ -13,6 +13,15 @@ namespace AHKAPIs.Controllers
     [Route("[controller]")]
     public class StoresController : ControllerBase
     {
+
+        private readonly ILogger<StoresController> _logger;
+
+        public StoresController(ILogger<StoresController> logger)
+        {
+            _logger = logger;
+            _logger.LogDebug(1, "NLog injected into StoresController");
+        }
+
         ///gets top 10 brands by default
         [HttpGet]
         [Route("GetAllStores")]

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -15,6 +16,7 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.IdentityModel.Tokens;
+using NLog;
 
 namespace AHKAPIs
 {
@@ -31,7 +33,6 @@ namespace AHKAPIs
         public void ConfigureServices(IServiceCollection services)
         {
             var singinkey = new Microsoft.IdentityModel.Tokens.SymmetricSecurityKey(Encoding.UTF8.GetBytes("this is my custom Secret key for authnetication"));
-
             services.AddControllers();
             services.AddSwaggerGen();
             services.TryAddSingleton<IHttpContextAccessor, HttpContextAccessor>();

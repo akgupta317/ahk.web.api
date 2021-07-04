@@ -5,12 +5,15 @@
   <ItemGroup>
     <Content Remove="C:\Users\91810\.nuget\packages\blitzkriegsoftware.securerandomlibrary\1.0.3\contentFiles\any\netstandard2.0\BlitzkriegSoftware.SecureRandomLibrary.md" />
     <Content Remove="C:\Users\91810\.nuget\packages\blitzkriegsoftware.securerandomlibrary\1.0.3\contentFiles\any\netstandard2.0\BlitzkriegSoftware.SecureRandomLibrary.xml" />
+    <Content Remove="nlog.config" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="BlitzkriegSoftware.SecureRandomLibrary" Version="1.0.3" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="3.1.15" />
     <PackageReference Include="MongoDB.Driver" Version="2.12.3" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
+    <PackageReference Include="NLog.Extensions.Logging" Version="1.7.3" />
+    <PackageReference Include="NLog.Web.AspNetCore" Version="4.12.0" />
     <PackageReference Include="PasswordGenerator" Version="2.0.5" />
     <PackageReference Include="SocketIO4Net.Client" Version="0.6.26" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="5.6.3" />
@@ -18,5 +21,10 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Constant\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="nlog.config">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
 </Project>
