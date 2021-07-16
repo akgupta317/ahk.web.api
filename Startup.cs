@@ -32,6 +32,16 @@ namespace AHKAPIs
         // This method gets called by the runtime. Use this method to add services to the container.
         public void ConfigureServices(IServiceCollection services)
         {
+            services.AddCors(options => options.AddPolicy("availablehaikyaCORS",
+               builder => builder
+                   .SetIsOriginAllowedToAllowWildcardSubdomains()
+                   .WithOrigins(new string[] { "https://*.availablehaikya.in", "https://availablehaikya.in" })
+                   .AllowAnyMethod()
+                   .AllowCredentials()
+                   .AllowAnyHeader()
+                   .Build()
+
+               ));
             var singinkey = new Microsoft.IdentityModel.Tokens.SymmetricSecurityKey(Encoding.UTF8.GetBytes("this is my custom Secret key for authnetication"));
             services.AddControllers();
             services.AddSwaggerGen();
@@ -46,16 +56,12 @@ namespace AHKAPIs
                         ValidateAudience = true,
                         ValidateIssuerSigningKey = true,
                         //setup validate data
-                        ValidIssuer = "*.availablehaikya.in",
-                        ValidAudience = "*.availablehaikya.in",
+                        ValidIssuer = AppConstant.HostName,
+                        ValidAudience = AppConstant.HostName,
                         IssuerSigningKey = singinkey
                     };
                 });
-                // services.AddCors(options => options.AddDefaultPolicy(
-                //builder => {
-                //    builder.WithOrigins("*");
-                //}
-                //));
+               
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
@@ -66,11 +72,12 @@ namespace AHKAPIs
                 app.UseDeveloperExceptionPage();
             }
 
-            //will not set cookie for domain level but resolve CORS issue
-            app.UseCors(builder =>
-            {
-                builder.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader();
-            });
+            ////will not set cookie for domain level but resolve CORS issue
+            //app.UseCors(builder =>
+            //{
+            //    builder.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader();
+            //});
+            app.UseCors("availablehaikyaCORS");
             app.Use(async (context, next) =>
             {
                 var JWToken = context.Request.Cookies["Token"];
@@ -93,8 +100,7 @@ namespace AHKAPIs
             });
 
             app.UseRouting();
-            app.UseCors();
-
+          
             app.UseAuthentication();
 
             app.UseAuthorization();

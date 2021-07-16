@@ -8,7 +8,8 @@ using AHKAPIs;
 class MongoDBActions
 {
     //MongoUrlBuilder _connectionString = new MongoUrlBuilder("mongodb+srv://ahksandbox.e8jml.mongodb.net/myFirstDatabase");
-    MongoUrlBuilder _connectionString = new MongoUrlBuilder("mongodb+srv://cluster0.jhgi3.mongodb.net/test");
+   
+   // MongoUrlBuilder _connectionString = new MongoUrlBuilder("mongodb+srv://AHK:Password123@cluster0.jhgi3.mongodb.net/test");
     public bool ConnectDB()
     {
         
@@ -31,10 +32,13 @@ class MongoDBActions
     {
         //_connectionString.Username = "ajay26581";
         //_connectionString.Password = "Sunil@123";
-        _connectionString.Username = "AHK";
-        _connectionString.Password = "Password123";
-        MongoClient dbClient = new MongoClient(_connectionString.ToMongoUrl());
-        var dbs = dbClient.ListDatabaseNames() ;
+        //_connectionString.Username = "AHK";
+        //_connectionString.Password = "Password123";
+        var settings = MongoClientSettings.FromConnectionString("mongodb+srv://AHKApplicationUser:Password123@cluster0.jhgi3.mongodb.net/AHK?retryWrites=true&w=majority");
+        var client = new MongoClient(settings);
+        var database = client.GetDatabase("AHK");
+        //MongoClient dbClient = new MongoClient(_connectionString.ToMongoUrl());
+        var dbs = client.ListDatabaseNames() ;
         return dbs.ToString();
     }
 
@@ -42,10 +46,14 @@ class MongoDBActions
     {
         //_connectionString.Username = "ajay26581";
         //_connectionString.Password = "Sunil@123";
-        _connectionString.Username = "AHK";
-        _connectionString.Password = "Password123";
-        MongoClient dbClient = new MongoClient(_connectionString.ToMongoUrl());
-        return dbClient.GetDatabase("AHK") as MongoDatabaseBase;
+        //_connectionString.Username = "AHK";
+        //_connectionString.Password = "Password123";
+        //MongoClient dbClient = new MongoClient(_connectionString.ToMongoUrl());
+        var settings = MongoClientSettings.FromConnectionString("mongodb+srv://AHKApplicationUser:Password123@cluster0.jhgi3.mongodb.net/AHK?retryWrites=true&w=majority");
+        var client = new MongoClient(settings);
+        //MongoClient dbClient = new MongoClient(_connectionString.ToMongoUrl());
+        var dbs = client.ListDatabaseNames();
+        return client.GetDatabase("AHK") as MongoDatabaseBase;
     }
 
     public void FreeDBConnection()

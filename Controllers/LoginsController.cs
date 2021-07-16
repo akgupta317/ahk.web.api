@@ -111,7 +111,7 @@ namespace AHKAPIs.Controllers
             CookieOptions cookieOptions = new CookieOptions()
             {
                 HttpOnly = false,
-                Domain = AppConstant.HostName
+                Domain = AppConstant.HostName,
             };
             _httpContextAccessor.HttpContext.Response.Cookies.Append("Token", new JwtSecurityTokenHandler().WriteToken(token), cookieOptions);
         }
