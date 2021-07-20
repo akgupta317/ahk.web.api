@@ -111,8 +111,14 @@ namespace AHKAPIs.Controllers
             CookieOptions cookieOptions = new CookieOptions()
             {
                 HttpOnly = false,
-                Domain = AppConstant.HostName,
+                Domain = AppConstant.HostName, 
+                Secure=true,
+                SameSite=SameSiteMode.None
             };
+            _httpContextAccessor.HttpContext.Response.Headers.Add("access-control-allow-credentials", "true");
+            _httpContextAccessor.HttpContext.Response.Headers.Add("access-control-allow-origin", "https://availablehaikya.in");
+            _httpContextAccessor.HttpContext.Response.Headers.Add("access-control-allow-methods", "GET, POST, PUT, HEAD, OPTIONS");
+            _httpContextAccessor.HttpContext.Response.Headers.Add("access-control-allow-headers", "X-Custom-Header, Upgrade-Insecure-Requests,Content-Type");
             _httpContextAccessor.HttpContext.Response.Cookies.Append("Token", new JwtSecurityTokenHandler().WriteToken(token), cookieOptions);
         }
     }
