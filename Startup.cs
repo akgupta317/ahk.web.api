@@ -81,7 +81,7 @@ namespace AHKAPIs
             app.Use(async (context, next) =>
             {
                 var JWToken = context.Request.Cookies["Token"];
-                if (!string.IsNullOrEmpty(JWToken))
+                if (!string.IsNullOrEmpty(JWToken)  && !context.Request.Headers.ContainsKey("Authorization"))
                 {
                     context.Request.Headers.Add("Authorization", "Bearer " + JWToken);
                 }
