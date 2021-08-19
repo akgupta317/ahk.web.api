@@ -17,20 +17,36 @@ namespace AHKAPIs.Controllers
     {
         ///gets top 10 brands by default
         [HttpGet]
+        [Authorize]
         [Route("GetAllAppointments")]
         public Array Get()
         {
             AppointmentsDB appointments = new AppointmentsDB();
-            List<Appointments> documents =  appointments.GetAllAppointments();
+            List<Appointments> documents = appointments.GetAllAppointments();
             return documents.ToArray();
         }
 
         [HttpGet]
+        [Authorize]
         [Route("GetAppointmentsByLoginID")]
-        public Array Get(string userId)
+        public Array GetAppointmentsByLoginID()
         {
-            AppointmentsDB appointmentsDB = new AppointmentsDB();
-            List<Appointments> documents =  appointmentsDB.GetAppointmentsById(userId);
+            GenrateContext genrateContext = new GenrateContext();
+            Users userContext = genrateContext.GenrateUserContext(User.Claims.FirstOrDefault().Value);
+            List<Appointments> documents = new List<Appointments>();
+            if (userContext.usertype == 0)
+            {
+                AppointmentsDB appointmentsDB = new AppointmentsDB();
+                documents = appointmentsDB.GetAppointmentsById(userContext.userid);
+            }
+            else
+            {
+                StoresDB StoresDB = new StoresDB();
+                List<Stores> StoreLst = StoresDB.GetStoresByUser(userContext.username);
+                AppointmentsDB appointmentsDB = new AppointmentsDB();
+                documents = appointmentsDB.GetAppointmentsByStoreId(StoreLst.FirstOrDefault().storeid);
+            }
+
             return documents.ToArray();
         }
 
@@ -39,14 +55,14 @@ namespace AHKAPIs.Controllers
         [Route("PostAppointments")]
         public Boolean PostAppointments([FromBody] Appointments appointment)
         {
-            
+
             GenrateContext genrateContext = new GenrateContext();
             Users userContext = genrateContext.GenrateUserContext(User.Claims.FirstOrDefault().Value);
             appointment.userId = userContext.userid;
             AppointmentsDB appointmentsDB = new AppointmentsDB();
             appointmentsDB.AddAppointments(appointment);
             return true;
-            
+
         }
     }
 }

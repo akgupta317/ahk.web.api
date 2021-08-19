@@ -69,7 +69,7 @@ public class StoresDB
         MongoDatabaseBase ahkdb = mongoInstance.GetDatabase();
         if (ahkdb != null)
         {
-            var BsonSearchDocument = BsonDocument.Parse("{$search: { index: 'store',text: { query: '"+ keyword + "',path: { 'wildcard': '*'} } } }");
+            var BsonSearchDocument = BsonDocument.Parse("{$search: { index: 'store',text: { query: '" + keyword + "',path: { 'wildcard': '*'} } } }");
             var pipeline = new BsonDocument[]
                 {
                     new BsonDocument().AddRange(BsonSearchDocument)
@@ -83,4 +83,26 @@ public class StoresDB
             return stores;
         }
     }
+
+    public List<Stores> GetStoresByUser(string username)
+    {
+        MongoDBActions mongoInstance = new MongoDBActions();
+        MongoDatabaseBase ahkdb = mongoInstance.GetDatabase();
+        if (ahkdb != null)
+        {
+            var nameFieldDefinition = new ExpressionFieldDefinition<Stores, string>(x => x.storeusername);
+
+            FilterDefinition<Stores> nameFilter = Builders<Stores>.Filter.Eq(nameFieldDefinition, username);
+
+            var StoresCollection = ahkdb.GetCollection<Stores>("Stores");
+            List<Stores> documents = StoresCollection.Find<Stores>(nameFilter).ToList();
+            return documents;
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
 }
