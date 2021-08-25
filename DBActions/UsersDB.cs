@@ -66,6 +66,7 @@ public class UsersDB
         MongoDatabaseBase ahkdb = mongoInstance.GetDatabase();
         if(ahkdb != null)
         {
+            user.usertype = 0;
             var usersCollection = ahkdb.GetCollection<Users>("users");
             usersCollection.InsertOne(user);
 

@@ -23,5 +23,6 @@ namespace AHKAPIs
         public string storeName { get; set; }
         public int storeid { get; set; }
         public string location { get; set; }
+        public string Category { get; set; }
     }
 }
