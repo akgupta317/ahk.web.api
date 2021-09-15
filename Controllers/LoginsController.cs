@@ -13,7 +13,7 @@ using MongoDB.Bson;
 using Newtonsoft.Json;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Http;
-using SocketIOClient;
+
 
 namespace AHKAPIs.Controllers
 {
@@ -58,7 +58,7 @@ namespace AHKAPIs.Controllers
         [Route("UserLogin")]
         public UserContext AddLogin([FromBody] Users user)
         {
-            Client socket;
+            
             UserContext userContext = new UserContext();
             UsersDB usersDB = new UsersDB();
             UserLogin userLogin = usersDB.GetUsersLoginByUsername(user.username);
